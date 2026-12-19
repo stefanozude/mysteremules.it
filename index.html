@@ -173,6 +173,14 @@ body.archive-mode main > section:not(#notizie), body.archive-mode main > div{dis
 
 /* roster */
 .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.teams{margin-bottom:44px}
+.teams-tabs{display:flex;gap:8px;margin-bottom:14px}
+.teams-tabs button{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.12em;text-transform:uppercase;padding:10px 18px;border:2px solid var(--black);background:transparent;color:var(--black);cursor:pointer}
+.teams-tabs button[aria-selected="true"]{background:var(--black);color:#fff}
+.teams figure{margin:0;background:var(--black)}
+.teams figure img{display:block;width:100%;height:auto}
+.teams .soon{aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e0d2c5;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase;background:radial-gradient(ellipse at 50% 40%,#0f6a32,#020d07 80%)}
+.teams .soon img{width:110px}
 .player{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column}
 .player .pic{position:relative;aspect-ratio:4/5;max-width:100%;background:var(--green);overflow:hidden;display:flex;align-items:flex-end;justify-content:flex-end}
 .player .pic img.mule{position:absolute;inset:auto auto -12% -18%;width:90%;opacity:.12}
@@ -739,6 +747,14 @@ a.press-thumb{cursor:pointer}
     <div class="sec-head">
       <div><span class="eyebrow" style="color:var(--red)">Roster</span><h2 id="t-squadra">La squadra</h2><p>Giocatori e staff dei Mystere Mules.</p></div>
       <button type="button" class="btn edit-entry" data-go="squadra" hidden>Modifica roster e foto</button>
+    </div>
+    <div class="teams" id="teams">
+      <div class="teams-tabs" role="tablist" aria-label="Foto di squadra">
+        <button type="button" role="tab" id="tt-o50" aria-controls="tp-o50" aria-selected="true">Over 50</button>
+        <button type="button" role="tab" id="tt-o40" aria-controls="tp-o40" aria-selected="false">Over 40</button>
+      </div>
+      <figure role="tabpanel" id="tp-o50" aria-labelledby="tt-o50"><a href="img/squadra-over50-2026.jpg" target="_blank" rel="noopener"><img src="img/squadra-over50-2026.jpg" alt="Foto di squadra Mystere Mules Over 50, stagione 2026/27" loading="lazy" width="2560" height="1600"></a></figure>
+      <figure role="tabpanel" id="tp-o40" aria-labelledby="tt-o40" hidden><div class="soon"><img src="img/logo-white.png" alt="">Foto Over 40 in arrivo</div></figure>
     </div>
     <div class="roster" id="roster"></div>
   </div>
@@ -1437,6 +1453,9 @@ a.press-thumb{cursor:pointer}
     });
   }
 
+  // foto di squadra Over 40 / Over 50
+  (function(){ var tabs=document.querySelectorAll('.teams-tabs [role=tab]');
+    tabs.forEach(function(t){ t.addEventListener('click',function(){ tabs.forEach(function(o){ var on=o===t; o.setAttribute('aria-selected',on); document.getElementById(o.getAttribute('aria-controls')).hidden=!on; }); }); }); })();
   // foto di squadra (home)
   function renderTeam(){
     var band=document.getElementById('team-band'), fig=document.getElementById('team-fig');
